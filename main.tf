@@ -1,17 +1,17 @@
 
 resource "konnect_gateway_control_plane" "my_cp" {
-  name         = "Terraform Control Plane"
+  name         = "TFC"
   description  = "Configured using the demo at developer.konghq.com"
   cluster_type = "CLUSTER_TYPE_CONTROL_PLANE"
-  auth_type    = "pinned_client_certs"
+  # auth_type    = "pinned_client_certs"
 
-  proxy_urls = [
-    {
-      host     = "example.com",
-      port     = 443,
-      protocol = "https"
-    }
-  ]
+  # proxy_urls = [
+  #   {
+  #     host     = "example.com",
+  #     port     = 443,
+  #     protocol = "https"
+  #   }
+  # ]
 }
 
 
@@ -26,8 +26,8 @@ resource "konnect_gateway_service" "httpbin" {
 
 resource "konnect_gateway_route" "hello" {
   methods = ["GET"]
-  name    = "Anything"
-  paths   = ["/anything"]
+  name    = "Anythings"
+  paths   = ["/anythings"]
 
   strip_path = false
 
@@ -63,14 +63,11 @@ resource "konnect_gateway_plugin_basic_auth" "basic_auth" {
     hide_credentials = false
   }
 }
-
-
 resource "konnect_gateway_consumer" "alice" {
   username         = "alice"
   custom_id        = "alice"
   control_plane_id = konnect_gateway_control_plane.my_cp.id
 }
-
 resource "konnect_gateway_basic_auth" "my_basicauth" {
   username = "alice-test"
   password = "demo"
